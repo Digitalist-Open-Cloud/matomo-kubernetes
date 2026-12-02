@@ -66,6 +66,10 @@ data:
           try_files $uri $uri/ /index.php$is_args$args;
         }
 
+        location ~ /(composer\.(json|lock)|package(-lock)?\.json)$ {
+            return 403;
+        }
+
         location ~ js/container_.*_preview\.js$ {
             expires off;
             add_header Cache-Control 'private, no-cache, no-store';
@@ -174,11 +178,6 @@ data:
         location ~* ^.+\.md$ {
           deny  all;
           return 403;
-        }
-        ## Deny access to compose.json and package.json
-        location ~ ^/[^.]*\.json$ {
-            deny  all;
-            return 403;
         }
         ## Deny access to compose.lock and other lock files in root
         location ~ ^/[^.]*\.lock$ {
