@@ -66,6 +66,10 @@ data:
         add_header X-Content-Type-Options "nosniff" always;
         add_header X-XSS-Protection "1; mode=block" always;
 
+        location ~ /(composer\.(json|lock)|package(-lock)?\.json)$ {
+            return 403;
+        }
+
         location ~ ^/(node_modules/jquery/dist/jquery)\.js$ {
             proxy_ignore_headers Cache-Control;
             allow all;
