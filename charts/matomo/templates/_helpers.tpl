@@ -27,6 +27,7 @@ missed every ConfigMap added since (e.g. the php-fpm pool config).
 {{- $ctx := . -}}
 {{- $templates := list
   "configmap-matomo.yaml"
+  "configmap-matomo-bootstrap.yaml"
   "configmap-matomo-phpfpm.yaml"
   "configmap-matomo-phpfpm-tracker.yaml"
   "configmap-matomo-dashboard-php.yaml"

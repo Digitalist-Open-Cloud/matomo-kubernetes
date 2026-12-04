@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.0.0](https://img.shields.io/badge/Version-13.0.0-informational?style=flat-square) ![AppVersion: 5.14.1](https://img.shields.io/badge/AppVersion-5.14.1-informational?style=flat-square)
+![Version: 13.0.1](https://img.shields.io/badge/Version-13.0.1-informational?style=flat-square) ![AppVersion: 5.14.1](https://img.shields.io/badge/AppVersion-5.14.1-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -30,6 +30,7 @@ A Helm chart for Matomo
 | matomo.cli.replicas | int | `1` | Number of replicas for the cli Deployment. |
 | matomo.cli.resources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Default resources for the Matomo cli container. |
 | matomo.config | object | `{}` | Full install.json content, replacing the chart's built-in default when set. |
+| matomo.configPhpCache | bool | `false` | Cache the merged Matomo config as a PHP file for web requests, by mounting a bootstrap.php in the dashboard and tracker php-fpm containers. Matomo only caches for requests whose hostname is in `trusted_hosts`, and a config change in another pod can take up to an hour to be seen. |
 | matomo.cronJobs.coreArchive.activeDeadlineSeconds | int | `43200` | activeDeadlineSeconds for the core:archive Job. |
 | matomo.cronJobs.coreArchive.command | string | `"./console core:archive --disable-scheduled-tasks"` | Command run by the core:archive CronJob. |
 | matomo.cronJobs.coreArchive.concurrencyPolicy | string | `"Allow"` | concurrencyPolicy for the core:archive CronJob. |

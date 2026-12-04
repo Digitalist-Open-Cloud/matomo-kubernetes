@@ -68,6 +68,12 @@ matomo:
       cpu: 10m
       memory: 16Mi
 
+  # -- Cache the merged Matomo config as a PHP file for web requests, by
+  # mounting a bootstrap.php in the dashboard and tracker php-fpm containers.
+  # Matomo only caches for requests whose hostname is in `trusted_hosts`, and
+  # a config change in another pod can take up to an hour to be seen.
+  configPhpCache: false
+
   # -- Command run by the matomo-warmup init container (dashboard and tracker
   # only), after matomo-init and before php-fpm/nginx start. `matomo:install
   # --force` (in installCommand above) doesn't itself fire the plugin

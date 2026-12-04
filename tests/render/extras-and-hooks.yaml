@@ -3,6 +3,7 @@
 matomo:
   preUpgradeCommand: ./console core:version
   postInstallCommand: ./console core:version
+  configPhpCache: true
 extraSecrets:
   create: true
   data:

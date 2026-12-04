@@ -1,5 +1,11 @@
 # Change log
 
+## [13.1.0] - 2026-11-10
+
+### Added
+
+- `matomo.configPhpCache` (default `false`): mounts a `bootstrap.php` from the ConfigMap `matomo-bootstrap` in the dashboard and tracker php-fpm containers, which turns on Matomo's config file cache for web requests. Needs `trusted_hosts` in the Matomo config.
+
 ## [13.0.0] - 2026-11-10
 
 ### Changed
