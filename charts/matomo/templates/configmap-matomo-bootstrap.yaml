@@ -1,0 +1,14 @@
+{{- if .Values.matomo.configPhpCache }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: matomo-bootstrap
+  namespace: {{.Values.namespace}}
+data:
+  bootstrap.php: |
+    <?php
+    // The cache is keyed by the hostname of the request, which the command line does not have.
+    if (PHP_SAPI !== 'cli') {
+        $GLOBALS['ENABLE_CONFIG_PHP_CACHE'] = true;
+    }
+{{- end }}

@@ -165,6 +165,12 @@ spec:
             mountPath: /var/www/html/js
             readOnly: false
           {{- end }}
+          {{- if .Values.matomo.configPhpCache }}
+          - name: matomo-bootstrap
+            mountPath: /var/www/html/bootstrap.php
+            subPath: bootstrap.php
+            readOnly: true
+          {{- end }}
 {{- if .Values.extraVolumeMounts }}
 {{ toYaml .Values.extraVolumeMounts | indent 10 }}
 {{- end }}
@@ -209,6 +215,11 @@ spec:
           name: matomo-dashboard-php
       - name: static-data
         emptyDir: {}
+      {{- if .Values.matomo.configPhpCache }}
+      - name: matomo-bootstrap
+        configMap:
+          name: matomo-bootstrap
+      {{- end }}
       {{- if .Values.matomo.tagManagerRegenerate.enabled }}
       - name: tagmanager-js
         persistentVolumeClaim:
