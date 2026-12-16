@@ -82,8 +82,8 @@ spreadsheetml
 startretries
 stuffit
 subtable
-supervisord
 supervisorctl
+supervisord
 svgz
 tagmanager
 uwsgi
@@ -95,6 +95,7 @@ Widgetize
 wmlc
 Wolfi
 wordprocessingml
+xdev
 xpinstall
 xspf
 yannh
