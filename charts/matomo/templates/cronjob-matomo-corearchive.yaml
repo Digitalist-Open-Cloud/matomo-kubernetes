@@ -52,10 +52,10 @@ spec:
               - name: static-data
                 mountPath: /var/www/html
               - name: matomo-phpfpm
-                mountPath: /usr/local/etc/php-fpm.d/zz-global.conf
+                mountPath: {{ .Values.matomo.phpFpmConfigPath }}
                 subPath: zz-global.conf
               - name: matomo-cronjob-php
-                mountPath: /usr/local/etc/php/conf.d/zz-global.ini
+                mountPath: {{ .Values.matomo.phpConfigPath }}
                 subPath: zz-global.ini
           restartPolicy: OnFailure
 {{ include "matomo.images.pullSecrets" ( dict "images" (list .Values.matomo) "global" .Values.global) | nindent 10 }}

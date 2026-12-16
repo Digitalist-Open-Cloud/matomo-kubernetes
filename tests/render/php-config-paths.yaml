@@ -1,0 +1,4 @@
+# Render combination: PHP configuration paths used by Wolfi's PHP packages.
+matomo:
+  phpConfigPath: /etc/php/conf.d/zz-global.ini
+  phpFpmConfigPath: /etc/php/php-fpm.d/zz-global.conf

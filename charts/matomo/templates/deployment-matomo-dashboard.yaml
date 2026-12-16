@@ -155,10 +155,10 @@ spec:
           - name: static-data
             mountPath: /var/www/html
           - name: matomo-phpfpm
-            mountPath: /usr/local/etc/php-fpm.d/zz-global.conf
+            mountPath: {{ .Values.matomo.phpFpmConfigPath }}
             subPath: zz-global.conf
           - name: matomo-dashboard-php
-            mountPath: /usr/local/etc/php/conf.d/zz-global.ini
+            mountPath: {{ .Values.matomo.phpConfigPath }}
             subPath: zz-global.ini
           {{- if .Values.matomo.tagManagerRegenerate.enabled }}
           - name: tagmanager-js

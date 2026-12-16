@@ -900,6 +900,18 @@
             "null"
           ]
         },
+        "phpConfigPath": {
+          "default": "/usr/local/etc/php/conf.d/zz-global.ini",
+          "description": "Absolute path where the chart-generated `zz-global.ini` is mounted. Use `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages.",
+          "required": [],
+          "title": "phpConfigPath"
+        },
+        "phpFpmConfigPath": {
+          "default": "/usr/local/etc/php-fpm.d/zz-global.conf",
+          "description": "Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with Wolfi's PHP packages.",
+          "required": [],
+          "title": "phpFpmConfigPath"
+        },
         "phpfpm": {
           "additionalProperties": true,
           "default": "",

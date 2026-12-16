@@ -278,6 +278,10 @@ matomo:
   # -- Reference to a secret holding a premium plugin license, if any.
   license:
 
+  # -- Absolute path where the chart-generated `zz-global.ini` is mounted. Use
+  # `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages.
+  phpConfigPath: /usr/local/etc/php/conf.d/zz-global.ini
+
   ## php.ini overrides shared by the dashboard and core:archive cronjob
   ## php-fpm containers. Only rendered (as a ConfigMap) when set; otherwise
   ## the chart's built-in defaults are used. As:
@@ -291,6 +295,11 @@ matomo:
   # @schema
   # -- php.ini overrides for the dashboard and core:archive php-fpm containers.
   php:
+  # -- Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool
+  # configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with
+  # Wolfi's PHP packages.
+  phpFpmConfigPath: /usr/local/etc/php-fpm.d/zz-global.conf
+
   ## php-fpm pool tuning (pm, max_children, spare servers, status_path, ...)
   ## for the dashboard's php-fpm container. Only rendered (as a ConfigMap)
   ## when set; otherwise the chart's built-in defaults are used. Default

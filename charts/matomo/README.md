@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.1.1](https://img.shields.io/badge/Version-13.1.1-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
+![Version: 13.2.0](https://img.shields.io/badge/Version-13.2.0-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -84,6 +84,8 @@ A Helm chart for Matomo
 | matomo.license | string | `nil` | Reference to a secret holding a premium plugin license, if any. |
 | matomo.livenessProbe | object | `{}` | Liveness probe for the Matomo php-fpm containers (dashboard, tracker). |
 | matomo.php | string | `nil` | php.ini overrides for the dashboard and core:archive php-fpm containers. |
+| matomo.phpConfigPath | string | `"/usr/local/etc/php/conf.d/zz-global.ini"` | Absolute path where the chart-generated `zz-global.ini` is mounted. Use `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages. |
+| matomo.phpFpmConfigPath | string | `"/usr/local/etc/php-fpm.d/zz-global.conf"` | Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with Wolfi's PHP packages. |
 | matomo.phpfpm | string | `nil` | php-fpm pool tuning for the dashboard's php-fpm container. |
 | matomo.postInstallCommand | string | `""` | Command to run in a post-install Job. The Job (and its resources) is only created when this is non-empty. |
 | matomo.postInstallResources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Default resources for the post-install Job container. |

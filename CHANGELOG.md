@@ -1,5 +1,11 @@
 # Change log
 
+## [13.2.0] - 2026-12-16
+
+### Added
+
+- `matomo.phpConfigPath` and `matomo.phpFpmConfigPath`: configurable mount paths for the generated PHP and PHP-FPM configuration files. The previous `/usr/local/etc/php*` paths remain the defaults; Wolfi PHP images can use `/etc/php/conf.d/zz-global.ini` and `/etc/php/php-fpm.d/zz-global.conf` instead.
+
 ## [13.1.1] - 2026-12-12
 
 ### Changed
