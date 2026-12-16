@@ -1,5 +1,12 @@
 # Change log
 
+## [13.1.1] - 2026-12-12
+
+### Changed
+
+- PHP-FPM slowlog change back to default to 10s.
+- Nginx image tag.
+
 ## [13.1.0] - 2026-11-10
 
 ### Added
