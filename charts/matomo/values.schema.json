@@ -1273,7 +1273,7 @@
             },
             "fixOwnership": {
               "default": "false",
-              "description": "Migrate files owned by legacy Matomo UID 82 in the shared TagManager JS volume to `matomo.runAsUser` and the configured fsGroup before the regenerator starts. Intended for upgrades from older Matomo images; runs a UID 0 init container with only the CHOWN capability. Disable after the existing volume has been migrated.",
+              "description": "Migrate files owned by `legacyUID` in the shared TagManager JS volume to `matomo.runAsUser` and the configured fsGroup before the regenerator starts. Intended for upgrades from older Matomo images; runs a UID 0 init container with only the CHOWN capability. Disable after the existing volume has been migrated.",
               "required": [],
               "title": "fixOwnership"
             },
@@ -1292,6 +1292,12 @@
               "description": "Seconds to sleep between regenerate runs in the tagmanager-regenerate Deployment.",
               "required": [],
               "title": "interval"
+            },
+            "legacyUID": {
+              "default": "82",
+              "description": "Numeric UID used by the previous Matomo image. Files owned by this UID are migrated when `fixOwnership` is enabled.",
+              "required": [],
+              "title": "legacyUID"
             },
             "livenessProbe": {
               "additionalProperties": true,

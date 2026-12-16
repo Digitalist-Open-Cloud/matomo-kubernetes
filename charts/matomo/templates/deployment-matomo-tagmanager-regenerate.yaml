@@ -84,8 +84,8 @@ spec:
               set -eu
               uid={{.Values.matomo.runAsUser}}
               gid={{.Values.matomo.tagManagerRegenerate.fsGroup | default .Values.matomo.runAsUser}}
-              echo "Changing ownership of legacy Matomo assets (UID 82) to $uid:$gid"
-              find /shared-js -xdev -user 82 -exec chown "$uid:$gid" {} +
+              echo "Changing ownership of legacy Matomo assets (UID {{.Values.matomo.tagManagerRegenerate.legacyUID}}) to $uid:$gid"
+              find /shared-js -xdev -user {{.Values.matomo.tagManagerRegenerate.legacyUID}} -exec chown "$uid:$gid" {} +
           {{- if .Values.matomo.tagManagerRegenerate.seedResources }}
           resources:
 {{ toYaml .Values.matomo.tagManagerRegenerate.seedResources | indent 12 }}

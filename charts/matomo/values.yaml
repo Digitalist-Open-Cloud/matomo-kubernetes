@@ -118,7 +118,10 @@ matomo:
     # ReadWriteMany PersistentVolumeClaim mounted at /var/www/html/js on the
     # dashboard and tracker pods.
     enabled: false
-    # -- Migrate files owned by legacy Matomo UID 82 in the shared TagManager JS
+    # -- Numeric UID used by the previous Matomo image. Files owned by this UID
+    # are migrated when `fixOwnership` is enabled.
+    legacyUID: 82
+    # -- Migrate files owned by `legacyUID` in the shared TagManager JS
     # volume to `matomo.runAsUser` and the configured fsGroup before the
     # regenerator starts. Intended for upgrades from older Matomo images; runs a
     # UID 0 init container with only the CHOWN capability. Disable after the

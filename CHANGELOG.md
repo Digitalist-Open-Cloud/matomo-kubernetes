@@ -4,7 +4,7 @@
 
 ### Added
 
-- `matomo.tagManagerRegenerate.fixOwnership` (default `false`): opt-in init container on the TagManager regenerator that changes legacy UID-82 files on the shared JS volume to `matomo.runAsUser` and the configured fsGroup. Runs as UID 0 with only `CHOWN` capability, before installation and warmup, so older PHP-generated JS remains writable on newer non-root images.
+- `matomo.tagManagerRegenerate.fixOwnership` (default `false`): opt-in init container on the TagManager regenerator that changes files owned by `matomo.tagManagerRegenerate.legacyUID` (default `82`) on the shared JS volume to `matomo.runAsUser` and the configured fsGroup. Runs as UID 0 with only `CHOWN` capability, before installation and warmup, so older PHP-generated JS remains writable on newer non-root images.
 
 ## [13.3.0] - 2026-12-16
 
