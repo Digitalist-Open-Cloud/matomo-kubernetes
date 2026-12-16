@@ -7,7 +7,7 @@ metadata:
 data:
   tagmanager-regenerate.ini: |
     [unix_http_server]
-    file = /home/www-data/supervisord.sock
+    file = {{ .Values.matomo.supervisorSocketPath }}
 
     [program:tagmanager-regenerate]
     startretries=100
@@ -15,7 +15,7 @@ data:
     command=sh -c 'while true; do {{ include "matomo.tagManagerRegenerateGuarded" . }}; sleep {{ .Values.matomo.tagManagerRegenerate.interval }}; done'
     autostart=true
     autorestart=true
-    user=www-data
+    user={{ .Values.matomo.supervisorUser }}
     numprocs=1
     redirect_stderr=true
     stdout_events_enabled=true

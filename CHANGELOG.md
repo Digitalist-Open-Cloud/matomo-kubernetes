@@ -1,5 +1,11 @@
 # Change log
 
+## [13.3.0] - 2026-12-16
+
+### Added
+
+- `matomo.supervisorUser` and `matomo.supervisorSocketPath`: configurable user and Unix socket path for chart-generated Supervisor programs. The previous `www-data` values remain the defaults; Wolfi PHP images can use `nonroot` and `/home/nonroot/supervisord.sock` instead.
+
 ## [13.2.0] - 2026-12-16
 
 ### Added

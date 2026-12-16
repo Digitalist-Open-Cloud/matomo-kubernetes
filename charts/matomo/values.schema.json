@@ -1249,6 +1249,18 @@
           "required": [],
           "title": "runAsUser"
         },
+        "supervisorSocketPath": {
+          "default": "/home/www-data/supervisord.sock",
+          "description": "Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images.",
+          "required": [],
+          "title": "supervisorSocketPath"
+        },
+        "supervisorUser": {
+          "default": "www-data",
+          "description": "User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images.",
+          "required": [],
+          "title": "supervisorUser"
+        },
         "tagManagerRegenerate": {
           "additionalProperties": false,
           "description": " # pod's own ephemeral static-data and onto a single ReadWriteMany # PersistentVolumeClaim, kept fresh by a dedicated Deployment instead of by # the dashboard/tracker pods themselves. Disabled by default because it # requires a StorageClass that supports ReadWriteMany; when enabled, the # dashboard and tracker no longer regenerate TagManager containers at # all (see matomo.warmupCommand above) - they just read the shared # volume, which the Deployment refreshes every `interval` seconds.",

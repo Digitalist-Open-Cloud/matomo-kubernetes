@@ -6,14 +6,14 @@ metadata:
 data:
   regenerate-matomo-js.ini: |
     [unix_http_server]
-    file = /home/www-data/supervisord.sock
+    file = {{ .Values.matomo.supervisorSocketPath }}
     [program:php-fpm]
     priority=1
     process_name=%(program_name)s_%(process_num)02d
     command=php-fpm
     autostart=true
     autorestart=true
-    user=www-data
+    user={{ .Values.matomo.supervisorUser }}
     redirect_stderr=true
     stdout_events_enabled=true
     stderr_events_enabled=true
@@ -24,7 +24,7 @@ data:
     command=sh -c 'while ( php /var/www/html/console custom-matomo-js:update{{ if not .Values.matomo.tagManagerRegenerate.enabled }} && php /var/www/html/console tagmanager:regenerate-released-containers{{ end }} );do sleep 120; done'
     autostart=true
     autorestart=true
-    user=www-data
+    user={{ .Values.matomo.supervisorUser }}
     redirect_stderr=true
     stdout_events_enabled=true
     stderr_events_enabled=true

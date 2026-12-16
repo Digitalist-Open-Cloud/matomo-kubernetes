@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.2.0](https://img.shields.io/badge/Version-13.2.0-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
+![Version: 13.3.0](https://img.shields.io/badge/Version-13.3.0-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -107,6 +107,8 @@ A Helm chart for Matomo
 | matomo.readinessProbe | object | `{}` | Readiness probe for the Matomo php-fpm containers (dashboard, tracker). |
 | matomo.resources | object | `{"limits":{"cpu":"2000m","memory":"4Gi"},"requests":{"cpu":"500m","memory":"512Mi"}}` | Default resources for the Matomo php-fpm container (dashboard). Sized for matomo.phpfpm's default pm.max_children (32): ~120Mi/worker realistic average plus headroom for the FPM master and occasional heavier requests. If you change pm.max_children, revisit this limit (and vice versa). |
 | matomo.runAsUser | int | `82` | run container as user id. |
+| matomo.supervisorSocketPath | string | `"/home/www-data/supervisord.sock"` | Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images. |
+| matomo.supervisorUser | string | `"www-data"` | User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images. |
 | matomo.tagManagerRegenerate.enabled | bool | `false` | Enable the tagmanager-regenerate Deployment and the shared ReadWriteMany PersistentVolumeClaim mounted at /var/www/html/js on the dashboard and tracker pods. |
 | matomo.tagManagerRegenerate.fsGroup | string | `nil` | fsGroup applied to the dashboard, tracker, and tagmanager-regenerate pods when this feature is enabled. nginx (nginx.runAsUser) and matomo (matomo.runAsUser) run as different UIDs but both need access to the shared PVC; fsGroup is pod-wide, unlike runAsUser, so it's what lets them actually share it. Defaults to matomo.runAsUser. Note this has no effect on hostPath-backed volumes (e.g. the kind e2e test fixture) - only on real volume plugins/CSI drivers (NFS, CephFS, etc). |
 | matomo.tagManagerRegenerate.interval | int | `120` | Seconds to sleep between regenerate runs in the tagmanager-regenerate Deployment. |

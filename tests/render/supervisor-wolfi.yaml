@@ -1,0 +1,7 @@
+# Render combination: Supervisor identity and socket path for Wolfi's PHP images.
+# Enable TagManager regeneration so every Supervisor ConfigMap is exercised.
+matomo:
+  supervisorUser: nonroot
+  supervisorSocketPath: /home/nonroot/supervisord.sock
+  tagManagerRegenerate:
+    enabled: true
