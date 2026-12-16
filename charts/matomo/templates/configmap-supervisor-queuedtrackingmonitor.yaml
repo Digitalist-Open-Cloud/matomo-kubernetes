@@ -6,7 +6,7 @@ metadata:
 data:
   queuedtracking-monitor.ini: |
     [unix_http_server]
-    file = /home/www-data/supervisord.sock
+    file = {{ .Values.matomo.supervisorSocketPath }}
 
     [program:queuedtracking-monitor]
     startretries=100
@@ -14,7 +14,7 @@ data:
     command=sh -c 'while ( php /var/www/html/console queuedtracking:monitor --iterations=1 );do sleep 2; done'
     autostart=true
     autorestart=true
-    user=www-data
+    user={{ .Values.matomo.supervisorUser }}
     numprocs=1
     redirect_stderr=true
     stdout_events_enabled=true

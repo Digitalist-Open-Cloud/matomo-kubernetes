@@ -33,6 +33,13 @@ matomo:
   exporterImage: hipages/php-fpm_exporter:2.2.0
   # -- run container as user id.
   runAsUser: 82
+  # -- User assigned to programs in the chart-generated Supervisor `.ini` files.
+  # Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images.
+  supervisorUser: www-data
+  # -- Unix socket path for Supervisor's HTTP server. Its parent directory must
+  # be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with
+  # Wolfi's PHP images.
+  supervisorSocketPath: /home/www-data/supervisord.sock
   # -- Mount the service account token into Matomo pods. No workload in this
   # chart uses the Kubernetes API; enable only if a custom sidecar needs it.
   automountServiceAccountToken: false
