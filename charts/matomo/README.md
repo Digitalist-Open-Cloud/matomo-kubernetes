@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.3.0](https://img.shields.io/badge/Version-13.3.0-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
+![Version: 13.4.0](https://img.shields.io/badge/Version-13.4.0-informational?style=flat-square) ![AppVersion: 5.14.3](https://img.shields.io/badge/AppVersion-5.14.3-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -110,12 +110,13 @@ A Helm chart for Matomo
 | matomo.supervisorSocketPath | string | `"/home/www-data/supervisord.sock"` | Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images. |
 | matomo.supervisorUser | string | `"www-data"` | User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images. |
 | matomo.tagManagerRegenerate.enabled | bool | `false` | Enable the tagmanager-regenerate Deployment and the shared ReadWriteMany PersistentVolumeClaim mounted at /var/www/html/js on the dashboard and tracker pods. |
+| matomo.tagManagerRegenerate.fixOwnership | bool | `false` | Migrate files owned by legacy Matomo UID 82 in the shared TagManager JS volume to `matomo.runAsUser` and the configured fsGroup before the regenerator starts. Intended for upgrades from older Matomo images; runs a UID 0 init container with only the CHOWN capability. Disable after the existing volume has been migrated. |
 | matomo.tagManagerRegenerate.fsGroup | string | `nil` | fsGroup applied to the dashboard, tracker, and tagmanager-regenerate pods when this feature is enabled. nginx (nginx.runAsUser) and matomo (matomo.runAsUser) run as different UIDs but both need access to the shared PVC; fsGroup is pod-wide, unlike runAsUser, so it's what lets them actually share it. Defaults to matomo.runAsUser. Note this has no effect on hostPath-backed volumes (e.g. the kind e2e test fixture) - only on real volume plugins/CSI drivers (NFS, CephFS, etc). |
 | matomo.tagManagerRegenerate.interval | int | `120` | Seconds to sleep between regenerate runs in the tagmanager-regenerate Deployment. |
 | matomo.tagManagerRegenerate.livenessProbe | object | `{}` | Liveness probe for the tagmanager-regenerate container (checks supervisord is running). |
 | matomo.tagManagerRegenerate.readinessProbe | object | `{}` | Readiness probe for the tagmanager-regenerate container (checks supervisord is running). |
 | matomo.tagManagerRegenerate.resources | object | `{"limits":{"cpu":"1000m","memory":"1Gi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Default resources for the tagmanager-regenerate container. |
-| matomo.tagManagerRegenerate.seedResources | object | `{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"50m","memory":"32Mi"}}` | Resources for the dashboard/tracker matomo-seed-tagmanager-js init container that seeds the shared volume on its first-ever mount. |
+| matomo.tagManagerRegenerate.seedResources | object | `{"limits":{"cpu":"500m","memory":"256Mi"},"requests":{"cpu":"50m","memory":"32Mi"}}` | Resources for the dashboard/tracker matomo-seed-tagmanager-js init container that seeds the shared volume on its first-ever mount, and for the optional TagManager JS ownership-fix init container. |
 | matomo.tagManagerRegenerate.seedSourcePath | string | `"/usr/src/matomo/js"` | Path inside the matomo image the matomo-seed-tagmanager-js init container copies from when seeding the shared volume on its first-ever mount. Defaults to the default JS assets bundled in the image, alongside the rest of Matomo's source under /usr/src/matomo. |
 | matomo.tagManagerRegenerate.volume.create | bool | `true` | Whether this chart creates the shared TagManager JS PersistentVolumeClaim (matomo-tagmanager-js). Set to false and provide existingClaim to use a PVC you've already created instead (e.g. one provisioned/managed outside this chart, or shared with other releases). storageClassName and size below only apply when this is true. |
 | matomo.tagManagerRegenerate.volume.existingClaim | string | `""` | Name of a pre-existing PersistentVolumeClaim to use instead of the one this chart creates. Only used when create is false; must already exist in this release's namespace and support the ReadWriteMany access mode. |

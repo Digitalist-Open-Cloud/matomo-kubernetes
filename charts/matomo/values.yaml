@@ -118,6 +118,12 @@ matomo:
     # ReadWriteMany PersistentVolumeClaim mounted at /var/www/html/js on the
     # dashboard and tracker pods.
     enabled: false
+    # -- Migrate files owned by legacy Matomo UID 82 in the shared TagManager JS
+    # volume to `matomo.runAsUser` and the configured fsGroup before the
+    # regenerator starts. Intended for upgrades from older Matomo images; runs a
+    # UID 0 init container with only the CHOWN capability. Disable after the
+    # existing volume has been migrated.
+    fixOwnership: false
     # @schema
     # type: [integer, "null"]
     # required: false
@@ -157,7 +163,8 @@ matomo:
     # image, alongside the rest of Matomo's source under /usr/src/matomo.
     seedSourcePath: /usr/src/matomo/js
     # -- Resources for the dashboard/tracker matomo-seed-tagmanager-js init
-    # container that seeds the shared volume on its first-ever mount.
+    # container that seeds the shared volume on its first-ever mount, and for
+    # the optional TagManager JS ownership-fix init container.
     seedResources:
       requests:
         cpu: 50m

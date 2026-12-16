@@ -1,0 +1,6 @@
+# Render combination: migrate legacy UID-82 files on the shared TagManager JS PVC.
+matomo:
+  runAsUser: 65532
+  tagManagerRegenerate:
+    enabled: true
+    fixOwnership: true
