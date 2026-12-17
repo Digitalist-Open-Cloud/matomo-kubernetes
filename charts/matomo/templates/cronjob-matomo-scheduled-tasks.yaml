@@ -54,6 +54,9 @@ spec:
               - name: matomo-scheduledtasks-php
                 mountPath: {{ .Values.matomo.phpConfigPath }}
                 subPath: zz-global.ini
+{{- if .Values.extraVolumeMounts }}
+{{ toYaml .Values.extraVolumeMounts | indent 14 }}
+{{- end }}
           restartPolicy: OnFailure
 {{ include "matomo.images.pullSecrets" ( dict "images" (list .Values.matomo) "global" .Values.global) | nindent 10 }}
       {{- with .Values.nodeSelector }}
@@ -73,4 +76,7 @@ spec:
           - name: matomo-scheduledtasks-php
             configMap:
               name: matomo-scheduledtasks-php
+{{- if .Values.extraVolumes }}
+{{ toYaml .Values.extraVolumes | indent 10 }}
+{{- end }}
 {{- end -}}
