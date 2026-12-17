@@ -1271,6 +1271,12 @@
               "required": [],
               "title": "enabled"
             },
+            "fixOwnership": {
+              "default": "false",
+              "description": "Migrate files owned by `legacyUID` in the shared TagManager JS volume to `matomo.runAsUser` and the configured fsGroup before the regenerator starts. Intended for upgrades from older Matomo images; runs a UID 0 init container with only the CHOWN capability. Disable after the existing volume has been migrated.",
+              "required": [],
+              "title": "fixOwnership"
+            },
             "fsGroup": {
               "default": "",
               "description": "fsGroup applied to the dashboard, tracker, and tagmanager-regenerate pods when this feature is enabled. nginx (nginx.runAsUser) and matomo (matomo.runAsUser) run as different UIDs but both need access to the shared PVC; fsGroup is pod-wide, unlike runAsUser, so it's what lets them actually share it. Defaults to matomo.runAsUser. Note this has no effect on hostPath-backed volumes (e.g. the kind e2e test fixture) - only on real volume plugins/CSI drivers (NFS, CephFS, etc).",
@@ -1286,6 +1292,12 @@
               "description": "Seconds to sleep between regenerate runs in the tagmanager-regenerate Deployment.",
               "required": [],
               "title": "interval"
+            },
+            "legacyUID": {
+              "default": "82",
+              "description": "Numeric UID used by the previous Matomo image. Files owned by this UID are migrated when `fixOwnership` is enabled.",
+              "required": [],
+              "title": "legacyUID"
             },
             "livenessProbe": {
               "additionalProperties": true,
@@ -1345,7 +1357,7 @@
             },
             "seedResources": {
               "additionalProperties": false,
-              "description": "Resources for the dashboard/tracker matomo-seed-tagmanager-js init container that seeds the shared volume on its first-ever mount.",
+              "description": "Resources for the dashboard/tracker matomo-seed-tagmanager-js init container that seeds the shared volume on its first-ever mount, and for the optional TagManager JS ownership-fix init container.",
               "properties": {
                 "limits": {
                   "additionalProperties": false,

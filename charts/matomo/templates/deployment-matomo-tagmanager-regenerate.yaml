@@ -62,7 +62,41 @@ spec:
         # Same fsGroup as the dashboard/tracker pods, so files written to the
         # shared PVC are readable by them.
         fsGroup: {{ .Values.matomo.tagManagerRegenerate.fsGroup | default .Values.matomo.runAsUser }}
-{{ include "matomo.initWithWarmup" . | nindent 6 }}
+      initContainers:
+        {{- if .Values.matomo.tagManagerRegenerate.fixOwnership }}
+        - name: matomo-fix-tagmanager-js-ownership
+          image: {{.Values.matomo.image}}
+          imagePullPolicy: Always
+          securityContext:
+            runAsUser: 0
+            runAsNonRoot: false
+            privileged: false
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - CHOWN
+          command:
+            - sh
+            - -c
+            - |
+              set -eu
+              uid={{.Values.matomo.runAsUser}}
+              gid={{.Values.matomo.tagManagerRegenerate.fsGroup | default .Values.matomo.runAsUser}}
+              echo "Changing ownership of legacy Matomo assets (UID {{.Values.matomo.tagManagerRegenerate.legacyUID}}) to $uid:$gid"
+              find /shared-js -xdev -user {{.Values.matomo.tagManagerRegenerate.legacyUID}} -exec chown "$uid:$gid" {} +
+          {{- if .Values.matomo.tagManagerRegenerate.seedResources }}
+          resources:
+{{ toYaml .Values.matomo.tagManagerRegenerate.seedResources | indent 12 }}
+          {{- end }}
+          volumeMounts:
+            - name: tagmanager-js
+              mountPath: /shared-js
+        {{- end }}
+        {{- include "matomo.initContainer" . | nindent 8 }}
+        {{- include "matomo.warmupContainer" . | nindent 8 }}
+        {{- include "matomo.seedTagManagerJsContainer" . | nindent 8 }}
       containers:
       - name: matomo
         image: {{.Values.matomo.image}}

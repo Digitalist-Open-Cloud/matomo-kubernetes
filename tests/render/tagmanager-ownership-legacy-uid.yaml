@@ -1,0 +1,7 @@
+# Render combination: migrate files from a non-default legacy UID on the TagManager JS PVC.
+matomo:
+  runAsUser: 65532
+  tagManagerRegenerate:
+    enabled: true
+    fixOwnership: true
+    legacyUID: 1001
