@@ -133,6 +133,9 @@ spec:
           - name: matomo-supervisor-tagmanager-regenerate
             mountPath: /etc/supervisor.d
             readOnly: true
+{{- if .Values.extraVolumeMounts }}
+{{ toYaml .Values.extraVolumeMounts | indent 10 }}
+{{- end }}
 {{ include "matomo.images.pullSecrets" ( dict "images" (list .Values.matomo) "global" .Values.global) | nindent 6 }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
@@ -154,4 +157,7 @@ spec:
       - name: matomo-supervisor-tagmanager-regenerate
         configMap:
           name: matomo-supervisor-tagmanager-regenerate
+{{- if .Values.extraVolumes }}
+{{ toYaml .Values.extraVolumes | indent 6 }}
+{{- end }}
 {{- end -}}

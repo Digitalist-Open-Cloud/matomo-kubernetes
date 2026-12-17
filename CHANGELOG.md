@@ -1,5 +1,11 @@
 # Change log
 
+## [13.4.1] - 2026-12-17
+
+### Fixed
+
+- `extraVolumes` and `extraVolumeMounts` are now applied to the cli, queuedtracking, tagmanager-regenerate and CronJob pods, not only to the dashboard and tracker. A config file mounted this way (for example `common.config.ini.php` with SMTP settings) previously never reached the scheduled-tasks CronJob that sends scheduled reports and alerts.
+
 ## [13.4.0] - 2026-12-16
 
 ### Added
