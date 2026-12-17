@@ -52,7 +52,7 @@ configuration layout from the older Alpine-based Digitalist image. Replace
 
 ```yaml
 matomo:
-  image: hub.dglive.net/internal/matomo-cloud:<wolfi-tag>
+  image: digitalist/matomo:<tag>
   runAsUser: 65532
   supervisorUser: nonroot
   supervisorSocketPath: /home/nonroot/supervisord.sock

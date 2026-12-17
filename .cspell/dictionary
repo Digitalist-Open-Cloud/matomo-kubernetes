@@ -18,6 +18,7 @@ esac
 extralabels
 fastcgi
 firstuser
+FLUSHALL
 FMQB
 fontobject
 gatewayclass
@@ -28,6 +29,8 @@ hipages
 http_referer
 httproute
 httproutes
+igbinary
+igbinary
 infile
 innodb
 jardiff
