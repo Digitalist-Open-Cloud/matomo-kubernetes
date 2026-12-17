@@ -1,5 +1,5 @@
 apiVersion: v2
-appVersion: "5.14.3"
+appVersion: "5.14.4"
 description: A Helm chart for Matomo
 name: matomo
-version: 13.4.1
+version: 13.5.0

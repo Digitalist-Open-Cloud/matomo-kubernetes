@@ -1,6 +1,10 @@
 # Change log
 
-## [13.4.1] - 2026-12-17
+## [13.5.0] - 2026-12-17
+
+### Breaking changes when migrating to the Wolfi Digitalist Matomo image
+
+- The Wolfi-based Digitalist Matomo image is not a drop-in replacement for the older Alpine-based image: it requires UID 65532, Wolfi PHP configuration paths, and `nonroot` Supervisor settings. Existing TagManager JS volumes may require the ownership migration above. Matomo also selects `igbinary` instead of the old PHP cache serializer, so clear its external cache during rollout or rollback. See [Running the Wolfi-based Matomo image](README.md#running-the-wolfi-based-matomo-image). These requirements apply only when switching to Wolfi; the chart's existing defaults and older Digitalist images remain supported.
 
 ### Fixed
 
@@ -11,6 +15,7 @@
 ### Added
 
 - `matomo.tagManagerRegenerate.fixOwnership` (default `false`): opt-in init container on the TagManager regenerator that changes files owned by `matomo.tagManagerRegenerate.legacyUID` (default `82`) on the shared JS volume to `matomo.runAsUser` and the configured fsGroup. Runs as UID 0 with only `CHOWN` capability, before installation and warmup, so older PHP-generated JS remains writable on newer non-root images.
+
 
 ## [13.3.0] - 2026-12-16
 
