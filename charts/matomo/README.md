@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.4.1](https://img.shields.io/badge/Version-13.4.1-informational?style=flat-square) ![AppVersion: 5.14.4](https://img.shields.io/badge/AppVersion-5.14.4-informational?style=flat-square)
+![Version: 13.5.1](https://img.shields.io/badge/Version-13.5.1-informational?style=flat-square) ![AppVersion: 5.14.4](https://img.shields.io/badge/AppVersion-5.14.4-informational?style=flat-square)
 
 A Helm chart for Matomo
 
