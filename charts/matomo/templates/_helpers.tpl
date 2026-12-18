@@ -130,7 +130,11 @@ imagePullSecrets:
         name: {{ .Values.db.password.secretKeyRef.name }}
         key: {{ .Values.db.password.secretKeyRef.key }}
 {{- include "matomo.license" . | nindent 2 }}
-  command: [ 'sh' , '-c' , 'rsync -crlOt --no-owner --no-group --no-perms /usr/src/matomo/ /var/www/html/ && {{.Values.matomo.installCommand}}' ]
+  # -RPf (not -a/-p, and not rsync which isn't present in Wolfi images): copies
+  # files recursively preserving symlinks without trying to preserve ownership
+  # or timestamps (non-root uid); -f handles init container retries on a
+  # populated emptyDir.
+  command: [ 'sh' , '-c' , 'cp -RPf /usr/src/matomo/. /var/www/html/ && {{.Values.matomo.installCommand}}' ]
   {{- if .Values.matomo.initResources }}
   resources:
 {{ toYaml .Values.matomo.initResources | indent 4 }}
@@ -174,7 +178,7 @@ if ./console list --raw 2>/dev/null | grep -q "^tagmanager:regenerate-released-c
 {{- end -}}
 
 {{/*
-Runs once after matomo-init (rsync + matomo:install), before php-fpm/nginx
+Runs once after matomo-init (file copy + matomo:install), before php-fpm/nginx
 start. `matomo:install --force` reconciles the DB schema/admin user/
 install.json but does not itself fire the plugin-installed/update events
 Matomo's own plugins (e.g. TagManager) hook to regenerate their generated
@@ -255,7 +259,7 @@ and it's what makes a Matomo version upgrade actually take effect (a
 no-clobber copy would leave a stale piwik.js/tracker.php/etc from whatever
 version first happened to seed the volume in place forever).
 
-Sources from the image directly (rather than this pod's own rsynced copy
+Sources from the image directly (rather than this pod's own copied files
 under static-data) so this container doesn't need static-data mounted at
 all.
 */}}

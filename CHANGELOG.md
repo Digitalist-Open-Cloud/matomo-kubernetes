@@ -1,5 +1,11 @@
 # Change log
 
+## [13.5.1] - 2026-12-18
+
+### Fixed
+
+- `matomo-init` now copies `/usr/src/matomo` to `/var/www/html` using POSIX `cp -RPf` instead of `rsync`, fixing pod startup on the Wolfi-based `digitalist/matomo` image where `rsync` is not installed.
+
 ## [13.5.0] - 2026-12-17
 
 ### Breaking changes when migrating to the Wolfi Digitalist Matomo image
