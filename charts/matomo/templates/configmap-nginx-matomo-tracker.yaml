@@ -52,7 +52,6 @@ data:
         default 0;
         "~UserFeedback.saveFeedback" 1;
         "~UserFeedback.getForm" 1;
-        # The whole query string must match, so nothing else reaches index.php.
         "~^module=RebelLens&action=config&idsite=\d+$" 1;
       }
       server {
