@@ -824,13 +824,13 @@
         },
         "initResources": {
           "additionalProperties": false,
-          "description": "Resources for the shared matomo-init init container (runs on every workload: dashboard, tracker, cli, cronjobs, queuedtracking, pre-upgrade and post-install Jobs).",
+          "description": "Resources for the shared matomo-init init container (runs on every workload: dashboard, tracker, cli, cronjobs, queuedtracking, pre-upgrade and post-install Jobs). The install command is a short single-threaded burst of PHP: a lower CPU limit only makes every pod and every CronJob run wait longer in `Init`.",
           "properties": {
             "limits": {
               "additionalProperties": false,
               "properties": {
                 "cpu": {
-                  "default": "200m",
+                  "default": "1000m",
                   "title": "cpu",
                   "type": "string"
                 },
