@@ -113,7 +113,14 @@ imagePullSecrets:
   - name: MATOMO_FIRST_USER_EMAIL
     value: {{.Values.matomo.dashboard.firstuser.email}}
   - name: MATOMO_FIRST_USER_PASSWORD
+{{- with .Values.matomo.dashboard.firstuser.passwordSecretKeyRef }}
+    valueFrom:
+      secretKeyRef:
+        name: {{ .name }}
+        key: {{ .key }}
+{{- else }}
     value: {{.Values.matomo.dashboard.firstuser.password}}
+{{- end }}
   - name: MATOMO_DB_HOST
     value: {{.Values.db.hostname}}
   - name: MATOMO_DB_NAME

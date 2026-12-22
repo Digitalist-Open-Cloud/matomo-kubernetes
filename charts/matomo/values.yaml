@@ -496,6 +496,19 @@ matomo:
     firstuser:
       username: admin
       password: admin123
+      ## To keep the password out of the values, create a Secret and refer
+      ## to it instead. As:
+      ## passwordSecretKeyRef:
+      ##   name: matomo-first-user
+      ##   key: password
+      # @schema
+      # type: [object, "null"]
+      # additionalProperties: true
+      # required: false
+      # @schema
+      # -- Reference to an existing Secret holding the password of the first
+      # user. When set, `password` is ignored.
+      passwordSecretKeyRef:
       email: foo@example.com
     # -- php-fpm_exporter (fpm-metrics) sidecar for the dashboard pod.
     exporter:

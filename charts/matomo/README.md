@@ -52,7 +52,8 @@ A Helm chart for Matomo
 | matomo.dashboard.exporter.livenessProbe | object | `{}` | Liveness probe for the dashboard php-fpm_exporter (fpm-metrics) container. |
 | matomo.dashboard.exporter.readinessProbe | object | `{}` | Readiness probe for the dashboard php-fpm_exporter (fpm-metrics) container. |
 | matomo.dashboard.exporter.resources | object | `{"limits":{"cpu":"100m","memory":"128Mi"},"requests":{"cpu":"15m","memory":"32Mi"}}` | Default resources for the dashboard php-fpm_exporter (fpm-metrics) container. |
-| matomo.dashboard.firstuser | object | `{"email":"foo@example.com","password":"admin123","username":"admin"}` | Credentials for the first (super)user, applied by the init container on install. |
+| matomo.dashboard.firstuser | object | `{"email":"foo@example.com","password":"admin123","passwordSecretKeyRef":null,"username":"admin"}` | Credentials for the first (super)user, applied by the init container on install. |
+| matomo.dashboard.firstuser.passwordSecretKeyRef | string | `nil` | Reference to an existing Secret holding the password of the first user. When set, `password` is ignored. |
 | matomo.dashboard.hostname | string | `"my.host"` | Hostname used for the dashboard Ingress/HTTPRoute rule. |
 | matomo.dashboard.ingress.annotations | object | `{"digitalist.cloud/instance":"matomo"}` | Extra annotations for the dashboard Ingress. |
 | matomo.dashboard.ingressClassName | string | `""` | ingressClassName for the dashboard Ingress. |

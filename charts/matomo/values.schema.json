@@ -597,6 +597,17 @@
                   "title": "password",
                   "type": "string"
                 },
+                "passwordSecretKeyRef": {
+                  "additionalProperties": true,
+                  "default": "",
+                  "description": "Reference to an existing Secret holding the password of the first user. When set, `password` is ignored.",
+                  "required": [],
+                  "title": "passwordSecretKeyRef",
+                  "type": [
+                    "object",
+                    "null"
+                  ]
+                },
                 "username": {
                   "default": "admin",
                   "title": "username",
