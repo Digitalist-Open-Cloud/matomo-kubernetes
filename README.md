@@ -43,25 +43,25 @@ helm upgrade -i --namespace=mynamespace -f overrides.yaml -i matomo oci://regist
 
 ## Running the Wolfi-based Matomo image
 
-The Wolfi-based Digitalist Matomo image uses a different runtime user and
-configuration layout from the older Alpine-based Digitalist image. Replace
-`<wolfi-tag>` below with the image tag you want to run, and configure
-`matomo.imagePullSecrets` as well when using a private registry.
+The chart defaults match the Wolfi-based Digitalist Matomo image: UID 65532,
+the `nonroot` Supervisor user and PHP configuration under `/etc/php`.
 
-### Required overrides
+### Using the older Alpine-based image
+
+The older image uses a different runtime user and configuration layout.
+Override the defaults to keep running it:
 
 ```yaml
 matomo:
   image: digitalist/matomo:<tag>
-  runAsUser: 65532
-  supervisorUser: nonroot
-  supervisorSocketPath: /home/nonroot/supervisord.sock
-  phpConfigPath: /etc/php/conf.d/zz-global.ini
-  phpFpmConfigPath: /etc/php/php-fpm.d/zz-global.conf
+  runAsUser: 82
+  supervisorUser: www-data
+  supervisorSocketPath: /home/www-data/supervisord.sock
+  phpConfigPath: /usr/local/etc/php/conf.d/zz-global.ini
+  phpFpmConfigPath: /usr/local/etc/php-fpm.d/zz-global.conf
 ```
 
-Do not combine the Wolfi image with the older image's UID 82 defaults,
-`/usr/local/etc/php*` paths, or `www-data` Supervisor configuration.
+Do not mix the settings of one image with the other.
 
 ### Migrating an existing TagManager JS volume
 

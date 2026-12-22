@@ -2,6 +2,10 @@
 
 ## [13.6.0] - 2026-12-22
 
+### Breaking changes
+
+- The defaults now match the Wolfi-based Digitalist Matomo image, which is the default image: `matomo.runAsUser` is `65532`, `matomo.supervisorUser` is `nonroot`, `matomo.supervisorSocketPath` is `/home/nonroot/supervisord.sock`, `matomo.phpConfigPath` is `/etc/php/conf.d/zz-global.ini` and `matomo.phpFpmConfigPath` is `/etc/php/php-fpm.d/zz-global.conf`. To keep running an older Alpine-based image, set the previous values, see [Using the older Alpine-based image](README.md#using-the-older-alpine-based-image). Coming from an older image, also read the Wolfi migration notes under 13.5.0.
+
 ### Changed
 
 - Matomo updated to 6.0.0
