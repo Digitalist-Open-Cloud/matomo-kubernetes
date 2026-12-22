@@ -1,5 +1,11 @@
 # Change log
 
+## [13.5.1] - 2026-12-22
+
+### Fixed
+
+- The tracker's nginx now lets the RebelLens config request (`index.php?module=RebelLens&action=config&idsite=<id>`) through. It was answered with 403, so RebelLens never started on sites that use a separate tracker host.
+
 ## [13.5.0] - 2026-12-17
 
 ### Breaking changes when migrating to the Wolfi Digitalist Matomo image

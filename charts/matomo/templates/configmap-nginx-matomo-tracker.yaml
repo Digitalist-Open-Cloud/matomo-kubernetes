@@ -52,6 +52,7 @@ data:
         default 0;
         "~UserFeedback.saveFeedback" 1;
         "~UserFeedback.getForm" 1;
+        "~^module=RebelLens&action=config&idsite=\d+$" 1;
       }
       server {
         listen [::]:8080 default_server;
