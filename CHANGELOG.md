@@ -1,5 +1,11 @@
 # Change log
 
+## [13.6.0] - 2026-12-22
+
+### Changed
+
+- Matomo updated to 6.0.0
+
 ## [13.5.1] - 2026-12-22
 
 ### Fixed

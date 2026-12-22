@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.4.1](https://img.shields.io/badge/Version-13.4.1-informational?style=flat-square) ![AppVersion: 5.14.4](https://img.shields.io/badge/AppVersion-5.14.4-informational?style=flat-square)
+![Version: 13.6.0](https://img.shields.io/badge/Version-13.6.0-informational?style=flat-square) ![AppVersion: 6.0.0](https://img.shields.io/badge/AppVersion-6.0.0-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -73,7 +73,7 @@ A Helm chart for Matomo
 | matomo.gatewayApi | object | `{"enabled":false,"extralabels":{},"parentRefs":[]}` | Gateway API support. When enabled, HTTPRoutes are created for the dashboard and tracker (using their `hostname` values) instead of - or alongside - the Ingress resources. Requires the Gateway API CRDs and a Gateway; TLS is terminated on the Gateway listener, not in the chart. |
 | matomo.gatewayApi.extralabels | object | `{}` | Extra labels for the HTTPRoutes. |
 | matomo.gatewayApi.parentRefs | list | `[]` | parentRefs applied to all HTTPRoutes, e.g.: parentRefs:   - name: my-gateway     namespace: my-namespace     sectionName: http |
-| matomo.image | string | `"digitalist/matomo:5.12.0"` | Which image to use for Matomo deployment. |
+| matomo.image | string | `"digitalist/matomo:6.0.0"` | Which image to use for Matomo deployment. |
 | matomo.imagePullSecrets | list | `[]` | Image pull secrets for Matomo. |
 | matomo.imageRegistry | string | `""` | Image registry to use. |
 | matomo.ingress.annotations | object | `{}` | Extra annotations applied to both the dashboard and tracker Ingress resources. |
