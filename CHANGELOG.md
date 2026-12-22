@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased
+
+### Changed
+
+- The chart is now published to `oci://ghcr.io/digitalist-open-cloud/charts/matomo`. It used to share the Docker Hub repository of the Matomo image (`digitalist/matomo`), where chart versions looked like image tags to tools that list tags. See [Previous chart location](README.md#previous-chart-location).
+
 ## [13.6.0] - 2026-12-22
 
 ### Breaking changes

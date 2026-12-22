@@ -31,6 +31,29 @@ jobs:
            helm registry login registry-1.docker.io -u $REG_USER -p $REG_PASS
            helm push matomo-$VERSION.tgz oci://registry-1.docker.io/digitalist
 
+  release-ghcr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: build oci
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+        run: |
+           VERSION=$(grep "^version:" charts/matomo/Chart.yaml | cut -d ' ' -f2)
+           echo "Version to push: $VERSION"
+           cd charts
+           helm package matomo
+           echo "$GITHUB_TOKEN" | helm registry login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+           helm push matomo-$VERSION.tgz oci://ghcr.io/digitalist-open-cloud/charts
+
   release-internal:
     runs-on: ubuntu-latest
     steps:

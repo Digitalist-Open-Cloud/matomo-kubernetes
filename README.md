@@ -20,26 +20,30 @@ We publish [Matomo images on docker hub](https://hub.docker.com/r/digitalist/mat
 
 ## Install
 
-We recommend to use the OCI registry, [hosted at docker hub](https://hub.docker.com/r/digitalist/matomo/).
+We recommend to use the OCI registry, hosted on the GitHub Container Registry.
 
 ### OCI
 
 ```sh
-oci://registry-1.docker.io/digitalist/matomo
+oci://ghcr.io/digitalist-open-cloud/charts/matomo
 ```
 
 Download values so you can override it with your own changes.
 
 ```sh
-helm show values oci://registry-1.docker.io/digitalist/matomo > overrides.yaml
+helm show values oci://ghcr.io/digitalist-open-cloud/charts/matomo > overrides.yaml
 
 ```
 
 Add your overrides add deploy Matomo:
 
 ```sh
-helm upgrade -i --namespace=mynamespace -f overrides.yaml -i matomo oci://registry-1.docker.io/digitalist/matomo
+helm upgrade -i --namespace=mynamespace -f overrides.yaml -i matomo oci://ghcr.io/digitalist-open-cloud/charts/matomo
 ```
+
+### Previous chart location
+
+Up to 13.6.0 the chart was published to `oci://registry-1.docker.io/digitalist/matomo`, the same Docker Hub repository as the Matomo image. That repository mixed image tags (the Matomo version) and chart tags (the chart version), so tools that list its tags took a chart version for the newest image. Point your installation to the new location to get later chart versions; `digitalist/matomo` on Docker Hub is for the image only.
 
 ## Running the Wolfi-based Matomo image
 
