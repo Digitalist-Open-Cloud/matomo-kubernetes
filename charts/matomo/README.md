@@ -1,6 +1,6 @@
 # matomo
 
-![Version: 13.4.1](https://img.shields.io/badge/Version-13.4.1-informational?style=flat-square) ![AppVersion: 5.14.4](https://img.shields.io/badge/AppVersion-5.14.4-informational?style=flat-square)
+![Version: 13.6.0](https://img.shields.io/badge/Version-13.6.0-informational?style=flat-square) ![AppVersion: 6.0.0](https://img.shields.io/badge/AppVersion-6.0.0-informational?style=flat-square)
 
 A Helm chart for Matomo
 
@@ -73,7 +73,7 @@ A Helm chart for Matomo
 | matomo.gatewayApi | object | `{"enabled":false,"extralabels":{},"parentRefs":[]}` | Gateway API support. When enabled, HTTPRoutes are created for the dashboard and tracker (using their `hostname` values) instead of - or alongside - the Ingress resources. Requires the Gateway API CRDs and a Gateway; TLS is terminated on the Gateway listener, not in the chart. |
 | matomo.gatewayApi.extralabels | object | `{}` | Extra labels for the HTTPRoutes. |
 | matomo.gatewayApi.parentRefs | list | `[]` | parentRefs applied to all HTTPRoutes, e.g.: parentRefs:   - name: my-gateway     namespace: my-namespace     sectionName: http |
-| matomo.image | string | `"digitalist/matomo:5.12.0"` | Which image to use for Matomo deployment. |
+| matomo.image | string | `"digitalist/matomo:6.0.0"` | Which image to use for Matomo deployment. |
 | matomo.imagePullSecrets | list | `[]` | Image pull secrets for Matomo. |
 | matomo.imageRegistry | string | `""` | Image registry to use. |
 | matomo.ingress.annotations | object | `{}` | Extra annotations applied to both the dashboard and tracker Ingress resources. |
@@ -84,8 +84,8 @@ A Helm chart for Matomo
 | matomo.license | string | `nil` | Reference to a secret holding a premium plugin license, if any. |
 | matomo.livenessProbe | object | `{}` | Liveness probe for the Matomo php-fpm containers (dashboard, tracker). |
 | matomo.php | string | `nil` | php.ini overrides for the dashboard and core:archive php-fpm containers. |
-| matomo.phpConfigPath | string | `"/usr/local/etc/php/conf.d/zz-global.ini"` | Absolute path where the chart-generated `zz-global.ini` is mounted. Use `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages. |
-| matomo.phpFpmConfigPath | string | `"/usr/local/etc/php-fpm.d/zz-global.conf"` | Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with Wolfi's PHP packages. |
+| matomo.phpConfigPath | string | `"/etc/php/conf.d/zz-global.ini"` | Absolute path where the chart-generated `zz-global.ini` is mounted. Use `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages. |
+| matomo.phpFpmConfigPath | string | `"/etc/php/php-fpm.d/zz-global.conf"` | Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with Wolfi's PHP packages. |
 | matomo.phpfpm | string | `nil` | php-fpm pool tuning for the dashboard's php-fpm container. |
 | matomo.postInstallCommand | string | `""` | Command to run in a post-install Job. The Job (and its resources) is only created when this is non-empty. |
 | matomo.postInstallResources | object | `{"limits":{"cpu":"500m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Default resources for the post-install Job container. |
@@ -106,9 +106,9 @@ A Helm chart for Matomo
 | matomo.queuedTrackingProcess.resources | object | `{"limits":{"cpu":"1","memory":"220Mi"},"requests":{"cpu":"250m","memory":"128Mi"}}` | Default resources for the queuedtracking-process container. |
 | matomo.readinessProbe | object | `{}` | Readiness probe for the Matomo php-fpm containers (dashboard, tracker). |
 | matomo.resources | object | `{"limits":{"cpu":"2000m","memory":"4Gi"},"requests":{"cpu":"500m","memory":"512Mi"}}` | Default resources for the Matomo php-fpm container (dashboard). Sized for matomo.phpfpm's default pm.max_children (32): ~120Mi/worker realistic average plus headroom for the FPM master and occasional heavier requests. If you change pm.max_children, revisit this limit (and vice versa). |
-| matomo.runAsUser | int | `82` | run container as user id. |
-| matomo.supervisorSocketPath | string | `"/home/www-data/supervisord.sock"` | Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images. |
-| matomo.supervisorUser | string | `"www-data"` | User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images. |
+| matomo.runAsUser | int | `65532` | run container as user id. |
+| matomo.supervisorSocketPath | string | `"/home/nonroot/supervisord.sock"` | Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images. |
+| matomo.supervisorUser | string | `"nonroot"` | User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images. |
 | matomo.tagManagerRegenerate.enabled | bool | `false` | Enable the tagmanager-regenerate Deployment and the shared ReadWriteMany PersistentVolumeClaim mounted at /var/www/html/js on the dashboard and tracker pods. |
 | matomo.tagManagerRegenerate.fixOwnership | bool | `false` | Migrate files owned by `legacyUID` in the shared TagManager JS volume to `matomo.runAsUser` and the configured fsGroup before the regenerator starts. Intended for upgrades from older Matomo images; runs a UID 0 init container with only the CHOWN capability. Disable after the existing volume has been migrated. |
 | matomo.tagManagerRegenerate.fsGroup | string | `nil` | fsGroup applied to the dashboard, tracker, and tagmanager-regenerate pods when this feature is enabled. nginx (nginx.runAsUser) and matomo (matomo.runAsUser) run as different UIDs but both need access to the shared PVC; fsGroup is pod-wide, unlike runAsUser, so it's what lets them actually share it. Defaults to matomo.runAsUser. Note this has no effect on hostPath-backed volumes (e.g. the kind e2e test fixture) - only on real volume plugins/CSI drivers (NFS, CephFS, etc). |

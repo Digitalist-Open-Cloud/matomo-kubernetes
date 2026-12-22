@@ -777,7 +777,7 @@
           "title": "gatewayApi"
         },
         "image": {
-          "default": "digitalist/matomo:5.12.0",
+          "default": "digitalist/matomo:6.0.0",
           "description": "Which image to use for Matomo deployment.",
           "required": [],
           "title": "image"
@@ -901,13 +901,13 @@
           ]
         },
         "phpConfigPath": {
-          "default": "/usr/local/etc/php/conf.d/zz-global.ini",
+          "default": "/etc/php/conf.d/zz-global.ini",
           "description": "Absolute path where the chart-generated `zz-global.ini` is mounted. Use `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages.",
           "required": [],
           "title": "phpConfigPath"
         },
         "phpFpmConfigPath": {
-          "default": "/usr/local/etc/php-fpm.d/zz-global.conf",
+          "default": "/etc/php/php-fpm.d/zz-global.conf",
           "description": "Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with Wolfi's PHP packages.",
           "required": [],
           "title": "phpFpmConfigPath"
@@ -1244,19 +1244,19 @@
           "title": "resources"
         },
         "runAsUser": {
-          "default": "82",
+          "default": "65532",
           "description": "run container as user id.",
           "required": [],
           "title": "runAsUser"
         },
         "supervisorSocketPath": {
-          "default": "/home/www-data/supervisord.sock",
+          "default": "/home/nonroot/supervisord.sock",
           "description": "Unix socket path for Supervisor's HTTP server. Its parent directory must be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with Wolfi's PHP images.",
           "required": [],
           "title": "supervisorSocketPath"
         },
         "supervisorUser": {
-          "default": "www-data",
+          "default": "nonroot",
           "description": "User assigned to programs in the chart-generated Supervisor `.ini` files. Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images.",
           "required": [],
           "title": "supervisorUser"

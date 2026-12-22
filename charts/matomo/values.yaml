@@ -26,20 +26,20 @@ matomo:
   # -- Image pull secrets for Matomo.
   imagePullSecrets: []
   # -- Which image to use for Matomo deployment.
-  image: digitalist/matomo:5.12.0
+  image: digitalist/matomo:6.0.0
   # -- Image for the php-fpm_exporter (fpm-metrics) sidecar shared by the
   # dashboard and tracker pods. Override per-workload via
   # `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image`.
   exporterImage: hipages/php-fpm_exporter:2.2.0
   # -- run container as user id.
-  runAsUser: 82
+  runAsUser: 65532
   # -- User assigned to programs in the chart-generated Supervisor `.ini` files.
   # Must exist in the Matomo image. Use `nonroot` with Wolfi's PHP images.
-  supervisorUser: www-data
+  supervisorUser: nonroot
   # -- Unix socket path for Supervisor's HTTP server. Its parent directory must
   # be writable by `supervisorUser`. Use `/home/nonroot/supervisord.sock` with
   # Wolfi's PHP images.
-  supervisorSocketPath: /home/www-data/supervisord.sock
+  supervisorSocketPath: /home/nonroot/supervisord.sock
   # -- Mount the service account token into Matomo pods. No workload in this
   # chart uses the Kubernetes API; enable only if a custom sidecar needs it.
   automountServiceAccountToken: false
@@ -297,7 +297,7 @@ matomo:
 
   # -- Absolute path where the chart-generated `zz-global.ini` is mounted. Use
   # `/etc/php/conf.d/zz-global.ini` with Wolfi's PHP packages.
-  phpConfigPath: /usr/local/etc/php/conf.d/zz-global.ini
+  phpConfigPath: /etc/php/conf.d/zz-global.ini
 
   ## php.ini overrides shared by the dashboard and core:archive cronjob
   ## php-fpm containers. Only rendered (as a ConfigMap) when set; otherwise
@@ -315,7 +315,7 @@ matomo:
   # -- Absolute path where the chart-generated PHP-FPM `zz-global.conf` pool
   # configuration is mounted. Use `/etc/php/php-fpm.d/zz-global.conf` with
   # Wolfi's PHP packages.
-  phpFpmConfigPath: /usr/local/etc/php-fpm.d/zz-global.conf
+  phpFpmConfigPath: /etc/php/php-fpm.d/zz-global.conf
 
   ## php-fpm pool tuning (pm, max_children, spare servers, status_path, ...)
   ## for the dashboard's php-fpm container. Only rendered (as a ConfigMap)

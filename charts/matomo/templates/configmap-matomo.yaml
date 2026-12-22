@@ -33,7 +33,6 @@ data:
           "UserLanguage",
           "DevicesDetection",
           "Goals",
-          "SEO",
           "Events",
           "UserCountry",
           "GeoIp2",
