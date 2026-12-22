@@ -57,10 +57,12 @@ matomo:
 
   # -- Resources for the shared matomo-init init container (runs on every
   # workload: dashboard, tracker, cli, cronjobs, queuedtracking, pre-upgrade
-  # and post-install Jobs).
+  # and post-install Jobs). The install command is a short single-threaded
+  # burst of PHP: a lower CPU limit only makes every pod and every CronJob
+  # run wait longer in `Init`.
   initResources:
     limits:
-      cpu: 200m
+      cpu: 1000m
       memory: 512Mi
     requests:
       cpu: 100m

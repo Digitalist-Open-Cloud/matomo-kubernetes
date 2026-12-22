@@ -79,7 +79,7 @@ A Helm chart for Matomo
 | matomo.ingress.annotations | object | `{}` | Extra annotations applied to both the dashboard and tracker Ingress resources. |
 | matomo.ingress.enabled | bool | `true` | Create Ingress resources for the dashboard and tracker. |
 | matomo.ingress.extralabels | object | `{}` | Extra labels for the dashboard and tracker Ingress resources. |
-| matomo.initResources | object | `{"limits":{"cpu":"200m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Resources for the shared matomo-init init container (runs on every workload: dashboard, tracker, cli, cronjobs, queuedtracking, pre-upgrade and post-install Jobs). |
+| matomo.initResources | object | `{"limits":{"cpu":"1000m","memory":"512Mi"},"requests":{"cpu":"100m","memory":"128Mi"}}` | Resources for the shared matomo-init init container (runs on every workload: dashboard, tracker, cli, cronjobs, queuedtracking, pre-upgrade and post-install Jobs). The install command is a short single-threaded burst of PHP: a lower CPU limit only makes every pod and every CronJob run wait longer in `Init`. |
 | matomo.installCommand | string | `"./console plugin:activate ExtraTools && ./console matomo:install --install-file=/tmp/matomo/install.json --force --do-not-drop-db"` | Install command. If already installed, it just creates the needed config. |
 | matomo.license | string | `nil` | Reference to a secret holding a premium plugin license, if any. |
 | matomo.livenessProbe | object | `{}` | Liveness probe for the Matomo php-fpm containers (dashboard, tracker). |

@@ -1,5 +1,11 @@
 # Change log
 
+## Unreleased
+
+### Changed
+
+- The default CPU limit of the `matomo-init` init container (`matomo.initResources`) goes from `200m` to `1000m`. At `200m` the install command was throttled and took around a minute or more on every pod start and on every CronJob run, against a few seconds with one core. The CPU request stays at `100m`.
+
 ## [13.6.0] - 2026-12-22
 
 ### Breaking changes
