@@ -6,6 +6,10 @@
 
 - The default CPU limit of the `matomo-init` init container (`matomo.initResources`) goes from `200m` to `1000m`. At `200m` the install command was throttled and took around a minute or more on every pod start and on every CronJob run, against a few seconds with one core. The CPU request stays at `100m`.
 
+### Added
+
+- `matomo.dashboard.firstuser.passwordSecretKeyRef` reads the password of the first user from an existing Secret, so it no longer has to sit in the values and in every pod spec ([#134](https://github.com/Digitalist-Open-Cloud/matomo-kubernetes/issues/134)). `matomo.dashboard.firstuser.password` keeps working as before when it is not set.
+
 ## [13.6.0] - 2026-12-22
 
 ### Breaking changes
