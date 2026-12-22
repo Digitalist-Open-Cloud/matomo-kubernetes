@@ -6,6 +6,10 @@
 
 - The default CPU limit of the `matomo-init` init container (`matomo.initResources`) goes from `200m` to `1000m`. At `200m` the install command was throttled and took around a minute or more on every pod start and on every CronJob run, against a few seconds with one core. The CPU request stays at `100m`.
 
+### Fixed
+
+- The `matomo-init` init container no longer fails on its first try on every fresh pod ([#113](https://github.com/Digitalist-Open-Cloud/matomo-kubernetes/issues/113)). The default `matomo.installCommand` does not run `./console plugin:activate ExtraTools` any more: the default image already loads the ExtraTools commands, and activating the plugin before Matomo is installed exits with an error. The older Alpine-based image still needs that step, see [Using the older Alpine-based image](README.md#using-the-older-alpine-based-image).
+
 ## [13.6.0] - 2026-12-22
 
 ### Breaking changes

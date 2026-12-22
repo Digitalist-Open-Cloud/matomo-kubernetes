@@ -59,7 +59,12 @@ matomo:
   supervisorSocketPath: /home/www-data/supervisord.sock
   phpConfigPath: /usr/local/etc/php/conf.d/zz-global.ini
   phpFpmConfigPath: /usr/local/etc/php-fpm.d/zz-global.conf
+  installCommand: ./console plugin:activate ExtraTools && ./console matomo:install --install-file=/tmp/matomo/install.json --force --do-not-drop-db
 ```
+
+The older image does not load the ExtraTools commands on its own, hence the
+`plugin:activate` step in `installCommand`. That step fails once on every
+fresh pod and succeeds when the init container is restarted.
 
 Do not mix the settings of one image with the other.
 
