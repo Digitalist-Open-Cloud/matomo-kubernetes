@@ -260,7 +260,7 @@ jobs:
       # hostPath-backed PV stands in for a real RWX backend on this
       # single-node cluster. hostPath directories are root-owned by default
       # when kubelet creates them, but this chart's containers run as
-      # non-root (matomo: uid 82, nginx: uid 65532) - without opening up the
+      # non-root (uid 65532) - without opening up the
       # directory's permissions first, the matomo-seed-tagmanager-js init
       # container (and the tagmanager-regenerate Deployment) fail to write to
       # it, leaving the affected pods stuck and the rollout wait below
@@ -373,7 +373,7 @@ jobs:
           kubectl -n matomo exec deployment/matomo-tracker -c matomo -- \
             cat /var/www/html/js/e2e-regenerator.txt | grep -qx ok
           kubectl -n matomo exec deployment/matomo-tagmanager-regenerate -c matomo -- \
-            supervisorctl -s unix:///home/www-data/supervisord.sock status tagmanager-regenerate \
+            supervisorctl -s unix:///home/nonroot/supervisord.sock status tagmanager-regenerate \
             | grep RUNNING
           kubectl -n matomo logs deployment/matomo-tagmanager-regenerate -c matomo --tail=50
 
