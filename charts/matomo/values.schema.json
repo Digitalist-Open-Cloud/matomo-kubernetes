@@ -701,7 +701,7 @@
               "title": "secretName"
             },
             "sidecars": {
-              "description": "Extra containers to run alongside the dashboard pod. Added like this: sidecars: - name: fpm-metrics   image: hipages/php-fpm_exporter:2.2.0   imagePullPolicy: IfNotPresent   resources:     limits:       cpu: 500m       memory: 256Mi     requests:       cpu: 40m       memory: 32Mi",
+              "description": "Extra containers to run alongside the dashboard pod. Added like this: sidecars: - name: fpm-metrics   image: digitalist/php-fpm_exporter:2.3.0   imagePullPolicy: IfNotPresent   resources:     limits:       cpu: 500m       memory: 256Mi     requests:       cpu: 40m       memory: 32Mi",
               "items": {
                 "required": []
               },
@@ -738,7 +738,7 @@
           "title": "env"
         },
         "exporterImage": {
-          "default": "hipages/php-fpm_exporter:2.2.0",
+          "default": "digitalist/php-fpm_exporter:2.3.0",
           "description": "Image for the php-fpm_exporter (fpm-metrics) sidecar shared by the dashboard and tracker pods. Override per-workload via `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image`.",
           "required": [],
           "title": "exporterImage"

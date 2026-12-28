@@ -47,6 +47,8 @@ data:
         server_name _;
         root /var/www/html;
         index index.php;
+        # Repeated in every location that sets its own add_header: those do not inherit this one.
+        add_header X-Content-Type-Options "nosniff" always;
         location /health {
           return 200 'no content';
         }
@@ -73,11 +75,13 @@ data:
         location ~ js/container_.*_preview\.js$ {
             expires off;
             add_header Cache-Control 'private, no-cache, no-store';
+            add_header X-Content-Type-Options "nosniff" always;
         }
 
         location ~* /(js)/.*.(js|php)$ {
             expires 30s;
             add_header Cache-Control "public, no-transform";
+            add_header X-Content-Type-Options "nosniff" always;
             allow all;
         }
 
@@ -141,6 +145,7 @@ data:
             expires 1h;
             add_header Pragma public;
             add_header Cache-Control "public";
+            add_header X-Content-Type-Options "nosniff" always;
         }
         # location ~ ^/(status)$ {
         #   access_log off;
