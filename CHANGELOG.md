@@ -1,10 +1,11 @@
 # Change log
 
-## Unreleased
+## [13.6.2] - 2026-12-28
 
 ### Changed
 
 - The default CPU limit of the `matomo-init` init container (`matomo.initResources`) goes from `200m` to `1000m`. At `200m` the install command was throttled and took around a minute or more on every pod start and on every CronJob run, against a few seconds with one core. The CPU request stays at `100m`.
+- The dashboard's nginx now sends `X-Content-Type-Options: nosniff` on every response, as the tracker's already does.
 
 ## [13.6.0] - 2026-12-22
 
@@ -183,7 +184,7 @@ Disabled session upload progress in PHP by default.
 ### Added
 
 - `matomo.tagManagerRegenerate.volume.create` (default `true`) and `.existingClaim`: lets you point the dashboard, tracker, and regenerate-tagmanager pods at a pre-existing PersistentVolumeClaim instead of having the chart create `matomo-tagmanager-js` itself. Set `create: false` and `existingClaim: <name>` to use one you've already provisioned (e.g. shared across releases, or managed by other tooling); `storageClassName`/`size` only apply when `create` is `true`. Fails the render with a clear error if `create` is `false` and `existingClaim` is left empty.
-- `matomo.exporterImage` (default `hipages/php-fpm_exporter:2.2.0`): shared default image for the fpm-metrics sidecar, overridable per-workload via `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image` (falls back to the shared value when empty), matching the existing `nginx.image` / `matomo.dashboard.nginx.image` pattern.
+- `matomo.exporterImage` (default `digitalist/php-fpm_exporter:2.3.0`): shared default image for the fpm-metrics sidecar, overridable per-workload via `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image` (falls back to the shared value when empty), matching the existing `nginx.image` / `matomo.dashboard.nginx.image` pattern.
 - `matomo.dashboard.exporter.enabled` / `matomo.tracker.exporter.enabled` (default `true`): turn off the fpm-metrics sidecar entirely, per-workload. When disabled, the container, its `containerPort`, and the corresponding Service's `metrics` port and `prometheus.io/*` annotations are all omitted.
 - `matomo.tagManagerRegenerate.fsGroup` (defaults to `matomo.runAsUser`): applied as a pod-level `fsGroup` on the dashboard, tracker, and regenerate-tagmanager pods when the feature is enabled. nginx and matomo run as different container UIDs but both need access to the shared TagManager JS PVC - `fsGroup` is pod-wide (unlike `runAsUser`, which is per-container), so it's what actually lets them share it regardless of the backing storage's default ownership. Doesn't apply to hostPath-backed volumes (the kind e2e fixture still needs its own `chmod` workaround for that reason) - only to real volume plugins/CSI drivers (NFS, CephFS, etc).
 - A `regenerate-tagmanager` CronJob (`matomo.tagManagerRegenerate`, disabled by default) and a shared ReadWriteMany PersistentVolumeClaim (`matomo-tagmanager-js`) mounted at `/var/www/html/js` on the dashboard and tracker pods. When enabled, TagManager's generated container JS is regenerated once, centrally, on a schedule (`*/2 * * * *` by default) instead of by each dashboard/tracker pod itself - the `matomo-warmup` init container's `tagmanager:regenerate-released-containers` call is skipped in this mode (see `matomo.warmupCommand`). A new `matomo-seed-tagmanager-js` init container seeds the shared volume from the pod's own copy on its first-ever mount (a no-op once the CronJob has populated it). Requires a StorageClass supporting ReadWriteMany. New values: `matomo.tagManagerRegenerate.{enabled,schedule,concurrencyPolicy,activeDeadlineSeconds,resources,seedResources,volume.storageClassName,volume.size}`.

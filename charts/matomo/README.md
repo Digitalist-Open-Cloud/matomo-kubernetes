@@ -64,11 +64,11 @@ A Helm chart for Matomo
 | matomo.dashboard.nginx.readinessProbe | object | `{}` | Readiness probe for the dashboard nginx container. |
 | matomo.dashboard.replicas | int | `1` | Number of replicas for the dashboard Deployment. |
 | matomo.dashboard.secretName | string | `""` | Existing TLS secret name for the dashboard ingress. |
-| matomo.dashboard.sidecars | list | `[]` | Extra containers to run alongside the dashboard pod. Added like this: sidecars: - name: fpm-metrics   image: hipages/php-fpm_exporter:2.2.0   imagePullPolicy: IfNotPresent   resources:     limits:       cpu: 500m       memory: 256Mi     requests:       cpu: 40m       memory: 32Mi |
+| matomo.dashboard.sidecars | list | `[]` | Extra containers to run alongside the dashboard pod. Added like this: sidecars: - name: fpm-metrics   image: digitalist/php-fpm_exporter:2.3.0   imagePullPolicy: IfNotPresent   resources:     limits:       cpu: 500m       memory: 256Mi     requests:       cpu: 40m       memory: 32Mi |
 | matomo.dashboard.tls | bool | `false` | Add a TLS block to the dashboard Ingress for `hostname`. |
 | matomo.dashboard.whitelist | list | `[]` | List of CIDRs allowed to reach the dashboard Ingress (nginx.ingress.kubernetes.io/whitelist-source-range). Empty disables the restriction. |
 | matomo.env | list | `[]` | Env variables to inject, if any. |
-| matomo.exporterImage | string | `"hipages/php-fpm_exporter:2.2.0"` | Image for the php-fpm_exporter (fpm-metrics) sidecar shared by the dashboard and tracker pods. Override per-workload via `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image`. |
+| matomo.exporterImage | string | `"digitalist/php-fpm_exporter:2.3.0"` | Image for the php-fpm_exporter (fpm-metrics) sidecar shared by the dashboard and tracker pods. Override per-workload via `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image`. |
 | matomo.extralabels | object | `{}` | Extra labels applied to Matomo pods (dashboard, tracker, cli, cronjobs, queuedtracking). |
 | matomo.gatewayApi | object | `{"enabled":false,"extralabels":{},"parentRefs":[]}` | Gateway API support. When enabled, HTTPRoutes are created for the dashboard and tracker (using their `hostname` values) instead of - or alongside - the Ingress resources. Requires the Gateway API CRDs and a Gateway; TLS is terminated on the Gateway listener, not in the chart. |
 | matomo.gatewayApi.extralabels | object | `{}` | Extra labels for the HTTPRoutes. |

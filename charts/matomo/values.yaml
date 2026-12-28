@@ -30,7 +30,7 @@ matomo:
   # -- Image for the php-fpm_exporter (fpm-metrics) sidecar shared by the
   # dashboard and tracker pods. Override per-workload via
   # `matomo.dashboard.exporter.image` / `matomo.tracker.exporter.image`.
-  exporterImage: hipages/php-fpm_exporter:2.2.0
+  exporterImage: digitalist/php-fpm_exporter:2.3.0
   # -- run container as user id.
   runAsUser: 65532
   # -- User assigned to programs in the chart-generated Supervisor `.ini` files.
@@ -470,7 +470,7 @@ matomo:
     # -- Extra containers to run alongside the dashboard pod. Added like this:
     # sidecars:
     # - name: fpm-metrics
-    #   image: hipages/php-fpm_exporter:2.2.0
+    #   image: digitalist/php-fpm_exporter:2.3.0
     #   imagePullPolicy: IfNotPresent
     #   resources:
     #     limits:
