@@ -8,6 +8,10 @@
 - The dashboard's nginx now sends `X-Content-Type-Options: nosniff` on every response, as the tracker's already does.
 - New image for php-fpm exporter.
 
+### Fixed
+
+- The `matomo-init` init container no longer fails on its first try on every fresh pod ([#113](https://github.com/Digitalist-Open-Cloud/matomo-kubernetes/issues/113)). The default `matomo.installCommand` does not run `./console plugin:activate ExtraTools` any more: the default image already loads the ExtraTools commands, and activating the plugin before Matomo is installed exits with an error. The older Alpine-based image still needs that step, see [Using the older Alpine-based image](README.md#using-the-older-alpine-based-image).
+
 ## [13.6.0] - 2026-12-22
 
 ### Breaking changes

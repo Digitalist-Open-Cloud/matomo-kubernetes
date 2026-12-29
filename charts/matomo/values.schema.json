@@ -867,8 +867,8 @@
           "title": "initResources"
         },
         "installCommand": {
-          "default": "./console plugin:activate ExtraTools \u0026\u0026 ./console matomo:install --install-file=/tmp/matomo/install.json --force --do-not-drop-db",
-          "description": "Install command. If already installed, it just creates the needed config.",
+          "default": "./console matomo:install --install-file=/tmp/matomo/install.json --force --do-not-drop-db",
+          "description": "Install command. If already installed, it just creates the needed config. `matomo:install` comes from the ExtraTools plugin, which the default image always loads (`always_load_commands_from_plugin` in its `common.config.ini.php`), so it does not need to be activated first.",
           "required": [],
           "title": "installCommand"
         },
